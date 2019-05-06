@@ -1,4 +1,41 @@
-Welcome to the Linear-regulator-STD wiki!
+# Welcome to the Linear-regulator-STD wiki!
+
+## Specifications of linear regulators
+You should be aware of a number of specifications related to linear regulators. Just to name a few:
+
+### Dropout voltage
+minimum voltage difference between input and output that still maintains operation. This should be around 2V, but some regulators are specially designed to have a low dropout voltage, in the order of hundreds of mV.
+### Input voltage range
+the range of input voltages the regulator can handle properly
+### Output voltage range
+for adjustable output voltage regulators, the range of output voltages the regulator can produce
+### Maximum output current
+this is limited by overheating of the pass or shunt elements
+###Load regulation/Output voltage regulation
+sensitivity of output voltage to changes in load current
+### Line regulation/Input voltage regulation
+sensitivity of output voltage to changes in input voltage
+### Ripple rejection 
+How much a sine wave gets attenuated from input to output. This is particularly important when the linear regulator should be very precise and is being driven by a noisy source, such as a switched-mode power supply
+### Thermal regulation/Temperature coefficient of output voltage
+sensitivity of output voltage to changes in temperature or power
+### Quiescent or bias current
+the current that the regulator consumes if the output has no load
+### Frequency response
+what makes the regulator stable
+### Output resistance
+the resistance seen by the load. It should be as low as possible for the regulator to be the closest to an ideal voltage source
+
+## Protections
+### Regulators can be very badly used:
+excessive Vin Vout drop, excessive currents, excessive temperatures, swapping input and output, etc.. To make them more robust, IC regulators already come with protections. 
+
+The most notable are:
+
+* Current limiting: Limits the output current, to protect for example when the output is short-circuited to ground.
+* Thermal protection: Turns the regulator off in case of overtemperature, caused by excessive dissipated power and/or lack of heat dissipation
+* Reverse polarity protection: Stops the regulator from blowing up, just because the input and output terminals are exchanged or a negative voltage is applied to the input.
+
 
 ## LM317 List of Output Voltages with R1 and R2
 * 1.43V R1 = 470, R2 = 68
